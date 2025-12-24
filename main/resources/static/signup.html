@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>University Sign Up</title>
+    <link rel="stylesheet" href="/login.css" />
+</head>
+<body>
+<div class="login-box">
+    <img src="/eduford_img/logo.png" alt="University Logo" class="logo" />
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Create Account</h2>
+
+    <input type="email" id="newEmail" placeholder="Email (you@example.com)" required />
+    <input type="text" id="newUsername" placeholder="Display name (optional)" />
+    <input type="password" id="newPassword" placeholder="Choose Password" required />
+    <button id="signupBtn">Sign Up</button>
+
+    <p class="error" id="error-msg"></p>
+    <p id="success-msg" style="color:green;"></p>
+    <p>Already have an account? <a href="/login.html">Login here</a></p>
+</div>
+
+<script>
+    document.getElementById('signupBtn').addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      const errEl = document.getElementById("error-msg");
+      const successEl = document.getElementById("success-msg");
+      errEl.textContent = '';
+      successEl.textContent = '';
+
+      const email = document.getElementById("newEmail").value.trim();
+      const name = document.getElementById("newUsername").value.trim() || '';
+      const password = document.getElementById("newPassword").value;
+
+      if (!email || !password) {
+        errEl.textContent = "Please enter email & password.";
+        return;
+      }
+
+      const btn = document.getElementById('signupBtn');
+      btn.disabled = true;
+      btn.textContent = 'Signing up...';
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password, name })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          errEl.textContent = data?.error || 'Signup failed';
+          btn.disabled = false;
+          btn.textContent = 'Sign Up';
+          return;
+        }
+
+        successEl.textContent = `Account created! Your user id is ${data.id}. Redirecting to login...`;
+        setTimeout(() => window.location.href = '/login.html', 1500);
+
+      } catch (e) {
+        console.error(e);
+        errEl.textContent = 'Network error. Make sure backend is running.';
+        btn.disabled = false;
+        btn.textContent = 'Sign Up';
+      }
+    });
+</script>
+</body>
+</html>

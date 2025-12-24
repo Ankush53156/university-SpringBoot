@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Website</title>
+    <script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+<section class="sub-header">
+        <nav>
+            <a href="index.html"><img src="eduford_img/logo.png"></a>
+            <div class="nav-links" id="nav-links">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                     <li><a href="index.html">HOME</a></li>
+                    <li><a href="about.html">ABOUT</a></li> 
+                    <li><a href="course.html">COURSE</a></li> 
+                    <li><a href="blog.html">BLOG</a></li> 
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1>Our Courses</h1>
+</section>
+
+<section class="Course">
+    <h1>Course We offer</h1>
+    <p> Lorem ipsum dolor, sit amet consectetur adipisicing elit.</p>
+
+    <div class="row">
+        <div class="Course-col">
+            <h3>Intermediate</h3>
+            <p> Our intermediate programs provide students with a strong academic base after high school.
+                 These courses are designed to prepare learners for higher education and career opportunities by building knowledge and confidence.</p>
+        </div>
+         <div class="Course-col">
+            <h3>Degree</h3>
+            <p> Our undergraduate programs are designed to provide students with a strong academic foundation, practical skills
+                 and the confidence to succeed in their chosen careers. With experienced faculty, modern facilities, and a dynamic curriculum,
+                  we prepare our students to meet global challenges.</p>
+        </div>
+         <div class="Course-col">
+            <h3>Post Graduation</h3>
+            <p> Our postgraduate courses aim to deepen knowledge, encourage research and develop leadership skills.
+                 These programs are tailored for students who want to specialize in their field and advance their professional journey.</p>
+        </div>
+    </div>
+</section>
+
+<section class="Facilities">
+    <h1>Our Facilities</h1>
+    <p>We are committed to creating an environment where students can learn, grow, and thrive with all the support they need.</p>
+    <div class="row">
+        <div class="Facilities-col">
+            <img src="eduford_img/library.png">
+            <h3>World Class Library</h3>
+            <p>Our university library is the knowledge hub of the campus, designed to support the academic and research needs of students and faculty.
+                 With a blend of traditional and digital resources, the library provides a rich learning environment for all.</p>
+        </div>
+         <div class="Facilities-col">
+            <img src="eduford_img/basketball.png">
+            <h3>Largest Play Ground</h3>
+            <p>The playground supports a wide range of sports including football, cricket, athletics, and more. It is not just a place for physical fitness,
+                 but also for building team spirit, discipline, and leadership qualities.</p>
+        </div>
+         <div class="Facilities-col">
+            <img src="eduford_img/cafeteria.png">
+            <h3>Tasty and Healthy Food</h3>
+            <p>Our university cafeteria provides a wide variety of tasty, hygienic, and nutritious meals that cater to different tastes and dietary needs. 
+                From freshly prepared snacks to wholesome meals.</p>
+        </div>
+    </div>
+</section>
+
+<section class="footer">
+    <h4>About Us</h4>
+    <p>
+        Our university is committed to providing world-class education,
+         innovation, and research opportunities that prepare students for success in a rapidly changing world.<br>
+          With a legacy of academic excellence, we focus on nurturing talent, encouraging creativity, and building future leaders
+    </p>
+    <div class="icons">
+                    <i class="fa fa-facebook"></i>
+                    <i class="fa fa-twitter"></i>
+                    <i class="fa fa-instagram"></i>
+                    <i class="fa fa-linkedin"></i>
+    </div>
+    <p>Made with <i class="fa fa-heart-o"></i> by Easy Tutorials ✍️</p>
+</section>
+<script>
+
+    var navLinks=document.getElementById("nav-links");
+
+    function showMenu(){
+        navLinks.style.right = "0";
+    }
+    function hideMenu(){
+        navLinks.style.right = "-200px";
+    }
+
+</script>
+</body>
+</html>

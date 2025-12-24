@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>University Login</title>
+    <!-- absolute path to your CSS located at src/main/resources/static/login.css -->
+    <link rel="stylesheet" href="/login.css"/>
+</head>
+<body>
+<div class="login-box">
+    <!-- absolute path to images folder -->
+    <img src="/eduford_img/logo.png" alt="University Logo" class="logo"/>
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Log in</h2>
+
+    <input type="email" id="email" placeholder="Email (you@example.com)" required/>
+    <input type="password" id="password" placeholder="Password" required/>
+    <button id="loginBtn">Login</button>
+
+    <p class="error" id="error-msg"></p>
+    <p id="info-msg" style="color:green"></p>
+
+    <p>Don’t have an account? <a href="/signup.html">Sign up here</a></p>
+</div>
+
+<script>
+    const errorEl = document.getElementById('error-msg');
+    const infoEl = document.getElementById('info-msg');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // Check once if already logged in
+    (async function checkAlreadyLoggedIn() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'include' });
+        if (res.ok) {
+          const user = await res.json();
+          infoEl.textContent = `Already logged in as ${user.name || user.email} (id: ${user.id}). Redirecting...`;
+          setTimeout(() => window.location.href = '/index.html', 900);
+        }
+      } catch (e) { /* ignore */ }
+    })();
+
+    loginBtn.addEventListener('click', async (ev) => {
+      ev.preventDefault();
+      errorEl.textContent = '';
+      infoEl.textContent = '';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+        errorEl.textContent = 'Please enter email and password.';
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Logging in...';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          errorEl.textContent = data?.error || 'Login failed (server error)';
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Login';
+          return;
+        }
+
+        infoEl.textContent = `Welcome ${data.name || data.email}! Your user id is ${data.id}. Redirecting...`;
+        setTimeout(() => window.location.href = '/index.html', 1200);
+
+      } catch (err) {
+        console.error(err);
+        errorEl.textContent = 'Network error. Is the backend running?';
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'Login';
+      }
+    });
+</script>
+</body>
+</html>
