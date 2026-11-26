@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Website</title>
+    <script>
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+    <link rel="stylesheet" href="Style.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+<section class="sub-header">
+        <nav>
+            <a href="Index.html"><img src="eduford_img/logo.png"></a>
+            <div class="nav-links" id="nav-links">
+                <i class="fa fa-times" onclick="hideMenu()"></i>
+                <ul>
+                    <li><a href="Index.html">HOME</a></li> 
+                    <li><a href="about.html">ABOUT</a></li> 
+                    <li><a href="course.html">COURSE</a></li> 
+                    <li><a href="blog.html">BLOG</a></li> 
+                    <li><a href="contact.html">CONTACT</a></li>
+                </ul>
+            </div>
+            <i class="fa fa-bars" onclick="showMenu()"></i>
+        </nav>
+        <h1>Our Certificate & Online Programs for 2025</h1>
+</section>
+
+<section class="blog-content">
+    <div class="row">
+        <div class="blog-left">
+            <img src="eduford_img/certificate.jpg">
+            <h2>Our Certificate & Online Programs for 2025 🎯</h2>
+            <p>
+                Our Blog is a space where knowledge meets inspiration. Here, students, faculty, and experts share their ideas, experiences,
+                 and insights on education, career development, campus life, research, and global trends.
+                 From academic tips and success stories to updates on university events and cultural activities,
+                  the blog keeps our community informed, engaged, and connected.
+                   It is also a platform for students to showcase their creativity through articles, stories, and personal reflections.</p>
+                   <br>
+                   <p>
+                    The University Blog serves as a platform for intellectual exchange, thought leadership, and community engagement. 
+                    It features contributions from faculty, researchers, students, and alumni, offering diverse perspectives on education, innovation, career pathways, and global issues.</p>
+                    <br>
+                    <p>
+                        Through carefully curated articles, research highlights, and campus updates, the blog reflects our commitment to academic excellence, knowledge sharing, and continuous learning. 
+                        It also provides insights into university initiatives, achievements, and cultural activities, ensuring that our community remains informed and connected.
+                    </p>
+
+                    <div class="comment-box">
+                        <h3>leave a Comment</h3>
+                        <form class="comment-form">
+                            <input type="text" placeholder="Enter your Name">
+                            <input type="email" placeholder="Enter your Email">
+                            <textarea rows="5" placeholder="Enter your comment"></textarea>
+                            <button type="submit" class="hero-btn green-btn">POST COMMENT</button>
+                        </form>
+                    </div>
+                        </div>
+        <div class="blog-right">
+            <h3>Post Catagories</h3>
+            <div>
+                <span>Buisness Analytics</span>
+                <span>21</span>
+            </div>
+             <div>
+                <span>Data Science</span>
+                <span>28</span>
+            </div> 
+            <div>
+                <span>Machine Learning</span>
+                <span>15</span>
+            </div> 
+            <div>
+                <span>Biotechnology</span>
+                <span>34</span>
+            </div> 
+            <div>
+                <span>AutoCAD</span>
+                <span>42</span>
+            </div> 
+            <div>
+                <span>Journalism</span>
+                <span>22</span>
+            </div> 
+            <div>
+                <span>Law</span>
+                <span>30</span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="footer">
+    <h4>About Us</h4>
+    <p>
+        Our university is committed to providing world-class education,
+         innovation, and research opportunities that prepare students for success in a rapidly changing world.<br>
+          With a legacy of academic excellence, we focus on nurturing talent, encouraging creativity, and building future leaders
+    </p>
+    <div class="icons">
+                    <i class="fa fa-facebook"></i>
+                    <i class="fa fa-twitter"></i>
+                    <i class="fa fa-instagram"></i>
+                    <i class="fa fa-linkedin"></i>
+    </div>
+    <p>Made with <i class="fa fa-heart-o"></i> by Easy Tutorials ✍️</p>
+</section>
+<script>
+
+    var navLinks=document.getElementById("nav-links");
+
+    function showMenu(){
+        navLinks.style.right = "0";
+    }
+    function hideMenu(){
+        navLinks.style.right = "-200px";
+    }
+
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Login</title>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+  <div class="login-box">
+    <img src="eduford_img/logo.png" alt="University Logo" class="logo"/>
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Log in</h2>
+    <input type="text" id="username" placeholder="Username" required/>
+    <input type="password" id="password" placeholder="Password" required/>
+    <button onclick="login()">Login</button>
+    <p class="error" id="error-msg"></p>
+    <p>Don’t have an account? <a href="signup.html">Sign up here</a></p>
+  </div>
+
+  <script>
+    // already logged in? skip login
+    if (localStorage.getItem("loggedIn") === "true") {
+      window.location.href = "index.html";
+    }
+
+    function login() {
+      const u = document.getElementById("username").value.trim();
+      const p = document.getElementById("password").value;
+
+      const users = JSON.parse(localStorage.getItem("users") || "{}");
+      if (users[u] && users[u] === p) {
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("currentUser", u);
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("error-msg").textContent = "Invalid username or password!";
+      }
+    }
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Login</title>
+  <link rel="stylesheet" href="login.css"/>
+</head>
+<body>
+  <div class="login-box">
+    <img src="eduford_img/logo.png" alt="University Logo" class="logo"/>
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Log in</h2>
+
+    <!-- Use email (backend expects email). If you want username instead, backend must be adjusted. -->
+    <input type="email" id="email" placeholder="Email (you@example.com)" required/>
+    <input type="password" id="password" placeholder="Password" required/>
+    <button id="loginBtn">Login</button>
+
+    <p class="error" id="error-msg"></p>
+    <p id="info-msg" style="color:green"></p>
+
+    <p>Don’t have an account? <a href="signup.html">Sign up here</a></p>
+  </div>
+
+  <script>
+    const errorEl = document.getElementById('error-msg');
+    const infoEl = document.getElementById('info-msg');
+    const loginBtn = document.getElementById('loginBtn');
+
+    // If server session already exists, /api/auth/me will return user info.
+    (async function checkAlreadyLoggedIn() {
+      try {
+        const res = await fetch('http://localhost:8080/api/auth/me', {
+          credentials: 'include' // include cookies so backend can read session
+        });
+        if (res.ok) {
+          const user = await res.json();
+          // Already logged in — redirect to index or dashboard
+          infoEl.textContent = `Already logged in as ${user.name || user.email} (id: ${user.id}). Redirecting...`;
+          setTimeout(() => window.location.href = 'index.html', 900);
+        }
+      } catch (e) {
+        // ignore network errors here; user simply not logged in
+        // console.log('me check failed', e);
+      }
+    })();
+
+    loginBtn.addEventListener('click', login);
+
+    async function login(e) {
+      e?.preventDefault?.();
+      errorEl.textContent = '';
+      infoEl.textContent = '';
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      if (!email || !password) {
+        errorEl.textContent = 'Please enter email and password.';
+        return;
+      }
+
+      const payload = { email, password };
+
+      try {
+        const res = await fetch('http://localhost:8080/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include', // important for session cookie
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          // server returns { error: "..." } on failure
+          errorEl.textContent = data?.error || 'Login failed (server error)';
+          return;
+        }
+
+        // Login success. Backend returns { id, email, name } in the example controller.
+        infoEl.textContent = `Welcome ${data.name || data.email}! Your user id is ${data.id}. Redirecting...`;
+
+        // Optionally store something in sessionStorage/localStorage if you need client-side access,
+        // but with server sessions you can call /api/auth/me whenever needed.
+        // sessionStorage.setItem('userId', data.id);
+
+        setTimeout(() => window.location.href = 'index.html', 1200);
+
+      } catch (err) {
+        console.error(err);
+        errorEl.textContent = 'Network error. Is the backend running at http://localhost:8080 ?';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Sign Up</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-box">
+    <img src="eduford_img/logo.png" alt="University Logo" class="logo" />
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Create Account</h2>
+    <input type="text" id="newUsername" placeholder="Choose Username" required />
+    <input type="password" id="newPassword" placeholder="Choose Password" required />
+    <button onclick="signup()">Sign Up</button>
+    <p class="error" id="error-msg"></p>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    function signup() {
+      const u = document.getElementById("newUsername").value.trim();
+      const p = document.getElementById("newPassword").value;
+
+      if (!u || !p) {
+        return document.getElementById("error-msg").textContent = "Please enter username & password.";
+      }
+
+      const users = JSON.parse(localStorage.getItem("users") || "{}");
+      if (users[u]) {
+        document.getElementById("error-msg").textContent = "Username already exists!";
+        return;
+      }
+
+      users[u] = p; // store in browser (demo only)
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Account created! Please log in.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>University Sign Up</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <div class="login-box">
+    <img src="eduford_img/logo.png" alt="University Logo" class="logo" />
+    <h1 class="uni-name">Welcome to Eduford University</h1>
+
+    <h2>Create Account</h2>
+
+    <!-- Added email input -->
+    <input type="email" id="newEmail" placeholder="Email (you@example.com)" required />
+    <input type="text" id="newUsername" placeholder="Display name (optional)" />
+    <input type="password" id="newPassword" placeholder="Choose Password" required />
+    <button id="signupBtn">Sign Up</button>
+
+    <p class="error" id="error-msg"></p>
+    <p id="success-msg" style="color:green;"></p>
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+  </div>
+
+  <script>
+    document.getElementById('signupBtn').addEventListener('click', signup);
+
+    async function signup() {
+      const email = document.getElementById("newEmail").value.trim();
+      const name = document.getElementById("newUsername").value.trim() || '';
+      const password = document.getElementById("newPassword").value;
+
+      const errEl = document.getElementById("error-msg");
+      const successEl = document.getElementById("success-msg");
+      errEl.textContent = '';
+      successEl.textContent = '';
+
+      if (!email || !password) {
+        errEl.textContent = "Please enter email & password.";
+        return;
+      }
+
+      // Payload expected by the Spring Boot controller (SignupRequest)
+      const payload = { email, password, name };
+
+      try {
+        const res = await fetch('http://localhost:8080/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include', // keep this if you use sessions or want cookies later
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          // server returned an error object like { error: "..." }
+          errEl.textContent = data?.error || 'Signup failed (server error)';
+          return;
+        }
+
+        // Success — backend returns { id, email, name }
+        successEl.textContent = `Account created! Your user id is ${data.id}. Redirecting to login...`;
+
+        // small delay so user can see id, then redirect to login page
+        setTimeout(() => window.location.href = 'login.html', 1800);
+
+      } catch (e) {
+        console.error(e);
+        errEl.textContent = 'Network error. Make sure the backend is running at http://localhost:8080';
+      }
+    }
+  </script>
+</body>
+</html>
